@@ -54,6 +54,14 @@ export class UsersService {
     return user;
   }
 
+  async findByEmailWithPassword(email: string): Promise<User | null> {
+    return this.repository
+      .createQueryBuilder('user')
+      .addSelect('user.passwordHash')
+      .where('user.email = :email', { email })
+      .getOne();
+  }
+
   async update(
     id: string,
     updateUserDto: UpdateUserDto,
